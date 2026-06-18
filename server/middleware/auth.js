@@ -1,7 +1,13 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
+// ==========================================
+// Authentication & Role Middleware
+// Protects routes using JWT verification and Role-Based Access Control
+// ==========================================
+
 const protect = async (req, res, next) => {
+  // Verify JWT token from headers
   let token;
 
   if (

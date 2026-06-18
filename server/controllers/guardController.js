@@ -1,6 +1,11 @@
 const OutpassRequest = require('../models/OutpassRequest');
 const MovementLog = require('../models/MovementLog');
 
+// ==========================================
+// Guard/Security Controller
+// Handles QR scanning logic to mark students IN/OUT at the gate
+// ==========================================
+
 // Helper to parse "HH:mm" and set it on a specific Date object
 const parseTimeOnDate = (dateObj, timeStr) => {
   const [hours, minutes] = timeStr.split(':').map(Number);

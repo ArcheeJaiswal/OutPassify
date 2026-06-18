@@ -2,9 +2,15 @@ const OutpassRequest = require('../models/OutpassRequest');
 const User = require('../models/User');
 const sendEmail = require('../utils/sendEmail');
 
+// ==========================================
+// Student Controller
+// Handles all student outpass requests, history, and active passes
+// ==========================================
+
 // @desc    Create new outpass request
 // @route   POST /api/outpass/request
 // @access  Private/Student
+// Create a new outpass request (Local, Home Leave, Emergency, Out of Station)
 exports.createRequest = async (req, res) => {
   try {
     const { date, passType, returnDate, leaveTime, returnTime, destination, reason, emergencyContact, hostel } = req.body;

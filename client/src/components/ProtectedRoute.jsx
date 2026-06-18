@@ -2,6 +2,11 @@ import { useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import { Navigate, Outlet } from 'react-router-dom';
 
+// ==========================================
+// Protected Route Wrapper
+// Prevents unauthorized users from accessing specific portal pages (Student/Admin/Guard)
+// ==========================================
+
 export const ProtectedRoute = ({ allowedRoles }) => {
   const { user, loading } = useContext(AuthContext);
 

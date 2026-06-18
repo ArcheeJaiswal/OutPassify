@@ -19,6 +19,7 @@ exports.getAllRequests = async (req, res) => {
 // @desc    Get pending requests
 // @route   GET /api/admin/requests/pending
 // @access  Private/Admin
+// Get all pending outpass requests across the campus
 exports.getPendingRequests = async (req, res) => {
   try {
     const requests = await OutpassRequest.find({ status: 'pending' }).populate('student', 'name email rollNumber department year').sort({ createdAt: 1 });
